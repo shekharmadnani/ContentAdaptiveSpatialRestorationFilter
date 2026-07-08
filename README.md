@@ -9,6 +9,9 @@ across the ensemble feed a **no-reference video quality index**.
 
 Restoration is an *instrument*, never the deliverable.
 
+See [DESIGN.md](DESIGN.md) for the full design rationale and
+[REFERENCES.md](REFERENCES.md) for supporting papers, tutorials, and code.
+
 ## Core principle: pure-smoothness regularization
 
 Each filter solves
