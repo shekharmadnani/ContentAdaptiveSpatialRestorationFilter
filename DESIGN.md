@@ -4,8 +4,10 @@ This document captures the full design discussion and the reasoning behind every
 decision, so the project can be reviewed and continued without re-deriving
 context. It is deliberately explanatory rather than terse.
 
-Supporting literature, tutorials, and research papers for every technique are
-collected in [REFERENCES.md](REFERENCES.md), grouped to mirror the sections below.
+For a gentler, from-first-principles mathematical explanation of every idea, see
+[WALKTHROUGH.md](WALKTHROUGH.md). Supporting literature, tutorials, and research
+papers for every technique are collected in [REFERENCES.md](REFERENCES.md),
+grouped to mirror the sections below.
 
 ---
 

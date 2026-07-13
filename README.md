@@ -9,7 +9,9 @@ across the ensemble feed a **no-reference video quality index**.
 
 Restoration is an *instrument*, never the deliverable.
 
-See [DESIGN.md](DESIGN.md) for the full design rationale and
+New to the project? Start with [WALKTHROUGH.md](WALKTHROUGH.md) — a
+from-first-principles mathematical explanation of every idea. See
+[DESIGN.md](DESIGN.md) for the terse design rationale and
 [REFERENCES.md](REFERENCES.md) for supporting papers, tutorials, and code.
 
 ## Core principle: pure-smoothness regularization
