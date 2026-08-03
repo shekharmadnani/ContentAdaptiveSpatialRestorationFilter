@@ -112,7 +112,11 @@ story.append(Paragraph(
 story.append(Paragraph("A Generational Study of the Filter Bank", author_style))
 story.append(Spacer(1, 4))
 story.append(Paragraph("Shekhar Madnani", author_style))
-story.append(Paragraph("Project Report &mdash; July 2026", sub_style))
+story.append(Paragraph(
+    "Project Report &mdash; July 2026<br/>"
+    '<link href="https://github.com/shekharmadnani/ContentAdaptiveSpatialRestorationFilter" '
+    'color="#1f5fbf">github.com/shekharmadnani/ContentAdaptiveSpatialRestorationFilter</link>',
+    sub_style))
 
 P("<b>Abstract.</b> We present a no-reference (NR) video quality assessment "
   "method built on an ensemble of content-adaptive spatial restoration filters. "
@@ -420,6 +424,22 @@ P("We built a no-reference video quality method around an ensemble of "
 # =====================================================================
 # References
 # =====================================================================
+
+P("12. Code Availability", h1)
+P("The complete implementation is open-source at "
+  '<link href="https://github.com/shekharmadnani/ContentAdaptiveSpatialRestorationFilter" '
+  'color="#1f5fbf">github.com/shekharmadnani/ContentAdaptiveSpatialRestorationFilter</link>. '
+  "The repository contains the filter package (<font name=\"Courier\">casrf/</font>: "
+  "the fixed and content-adaptive banks, the directional filters, the content "
+  "descriptors, and the tiling/pooling harness), reproducible demonstration "
+  "scripts for every result reported here, the scripts that generate this "
+  "report, and supporting documents &mdash; a from-first-principles mathematical "
+  "walkthrough, a design record, and an annotated reference list. The "
+  "naturalness-residual measurement machinery this project builds upon (the "
+  "no-reference feature/probe framework and artifact simulation suite) is "
+  "available in the sibling repository "
+  '<link href="https://github.com/shekharmadnani/AdaptiveFilters" '
+  'color="#1f5fbf">github.com/shekharmadnani/AdaptiveFilters</link>.')
 
 P("References", h1)
 REFS = [
