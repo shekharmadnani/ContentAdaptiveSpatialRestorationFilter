@@ -31,6 +31,17 @@ mirror [DESIGN.md](DESIGN.md).
 - **S. Bayram, M. E. Kamasak**, "Directional Total Variation," *IEEE Signal
   Processing Letters*, 19(12):781–784, 2012. — Anisotropic/directional TV; the
   variational counterpart to `AnisotropicWLSFilter` (DESIGN §8).
+- **D. Strong, T. Chan**, "Edge-preserving and scale-dependent properties of
+  total variation regularization," *Inverse Problems*, 19:S165–S187, 2003. —
+  Rigorous analysis of *why* TV preserves edge location while reducing contrast
+  by a scale-dependent amount; the reference behind WALKTHROUGH §2 (L1 vs L2).
+- **M. Nikolova**, "Local strong homogeneity of a regularized estimator," *SIAM
+  J. Applied Mathematics*, 61(2):633–658, 2000. — Nonsmooth (L1-type) priors
+  yield piecewise-constant solutions: edge preservation *and* staircasing.
+- **J. J. Koenderink**, "The structure of images," *Biological Cybernetics*,
+  50:363–370, 1984; **A. Witkin**, "Scale-space filtering," *IJCAI*, 1983. —
+  Dirichlet-energy (L2) gradient flow = heat equation = Gaussian scale space;
+  the mathematical reason L2 smoothing blurs edges.
 
 Unified textbooks:
 - **T. Chan, J. Shen**, *Image Processing and Analysis: Variational, PDE,

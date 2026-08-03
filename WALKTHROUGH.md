@@ -86,6 +86,34 @@ Consider a single intensity jump of height $h$ spread over $k$ pixels.
 That single fact is why the bank contains *both*: they leave *different*
 residuals, which is exactly the diversity the ensemble needs.
 
+### The deeper reason (continuous view)
+
+The discrete counts hide how extreme the gap is. Let $u$ climb from $0$ to $h$
+over a length $L$ (slope $s=h/L$):
+
+$$ R_{\text{TV}} = \int|u'|\,dx = sL = h \ \ (\text{independent of } L), \qquad
+   R_{\text{Tik}} = \int|u'|^2\,dx = s^2 L = \frac{h^2}{L} \xrightarrow[L\to0]{} \infty. $$
+
+A true jump has **finite total variation $h$ but infinite Dirichlet energy**.
+This is a statement about function spaces: finite-TV functions live in **BV**
+(jumps allowed); finite-Dirichlet functions live in $H^1$, and in 1-D
+$H^1\hookrightarrow C^0$ (Sobolev embedding) forbids jumps. So an L2-regularized
+solution *cannot* keep an edge; a TV one can.
+
+Why is TV blind to sharpness? The **co-area formula**
+$\mathrm{TV}(u)=\int \operatorname{Per}(\{u>t\})\,dt$ says TV measures the *length
+of level-set boundaries*, integrated over thresholds — geometry, not slope.
+Blurring a straight edge barely changes that length, so TV hardly changes; L2
+squares the slope and is dominated by the steepest part.
+
+Consequences: (i) minimizing $\|u-y\|^2+\lambda\!\int|u'|^2$ is gradient descent
+toward the **heat equation** $u_t=\Delta u$ = Gaussian blur (Witkin/Koenderink
+scale space) — the very fact that motivated Perona-Malik's nonlinear diffusion;
+(ii) TV instead favours **piecewise-constant** solutions (Nikolova), which
+preserves edges but causes **staircasing** on smooth ramps — the reason the bank
+also carries TGV. See [REFERENCES.md](REFERENCES.md) §A (Strong & Chan analyze
+TV's edge preservation and contrast loss precisely).
+
 ### Solving them
 
 Setting the derivative of the energy to zero (Euler–Lagrange):
