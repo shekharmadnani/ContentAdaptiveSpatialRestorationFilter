@@ -49,12 +49,12 @@ plt.rcParams.update({
 EQUATIONS = {
     "objective": r"$F(y)=\mathrm{argmin}_{u}\ \|u-y\|^2\ +\ \lambda\,(\,|\nabla u|+|\nabla^2 u|\,)$",
     "residual": r"$r(x)\ =\ y(x)\ -\ F(y)(x)$",
-    "l1l2": r"$R_{\mathrm{TV}}=k\cdot\frac{h}{k}=h\qquad\qquad R_{\mathrm{Tik}}=k\cdot\left(\frac{h}{k}\right)^{2}=\frac{h^{2}}{k}$",
+    "l1l2": "$R_{\\mathrm{TV}}=k\\cdot\\frac{h}{k}=h$\n$R_{\\mathrm{Tik}}=k\\,(h/k)^{2}=h^{2}/k$",
     "eigen": r"$\mu_{1,2}=\frac{1}{2}\left[(J_{xx}+J_{yy})\pm\sqrt{(J_{xx}-J_{yy})^2+4J_{xy}^2}\,\right]$",
-    "coherence": r"$c=\left(\frac{\mu_1-\mu_2}{\mu_1+\mu_2}\right)^{2},\qquad \theta=\frac{1}{2}\,\mathrm{atan2}(2J_{xy},\,J_{xx}-J_{yy})$",
+    "coherence": "$c=\\left(\\frac{\\mu_1-\\mu_2}{\\mu_1+\\mu_2}\\right)^{2}$\n$\\theta=\\frac{1}{2}\\,\\mathrm{atan2}(2J_{xy},\\,J_{xx}-J_{yy})$",
     "noise": r"$\sigma=\frac{1.4826\cdot\mathrm{median}(|K*y|)}{6}$",
     "ridge": r"$\mathrm{ridge}=c^{2}\cdot\mathrm{clip}\left(1-\frac{p}{a},\,0,\,1\right)$",
-    "snorm": r"$s=\frac{a}{a+k\sigma}\,(1-\mathrm{ridge}),\qquad g_{\mathrm{struct}}=c\,(1-\mathrm{ridge})$",
+    "snorm": "$s=\\frac{a}{a+k\\sigma}\\,(1-\\mathrm{ridge})$\n$g_{\\mathrm{struct}}=c\\,(1-\\mathrm{ridge})$",
     "field": r"$\mathrm{field}(x)=\mathrm{base}\,(\mathrm{floor}+(1-\mathrm{floor})\,(1-s(x)))$",
     "wls": r"$(I+\lambda\,(D_x^{T}WD_x+D_y^{T}WD_y))\,u=y$",
     "tensor": r"$\mathrm{along}=\mathrm{strength},\qquad \mathrm{across}=\mathrm{strength}\,(1-g_{\mathrm{struct}})$",
@@ -66,7 +66,7 @@ def render_equations():
     for name, tex in EQUATIONS.items():
         fig = plt.figure(figsize=(6, 0.9))
         fig.text(0.5, 0.5, tex, ha="center", va="center", fontsize=19,
-                 color="#111111")
+                 color="#111111", linespacing=1.5)
         fig.savefig(
             os.path.join(ASSETS, f"eq_{name}.png"),
             bbox_inches="tight", pad_inches=0.08, transparent=True, dpi=320,
@@ -81,33 +81,37 @@ def render_equations():
 
 
 def fig_pipeline():
-    fig, ax = plt.subplots(figsize=(8.0, 2.0))
-    ax.axis("off")
-    ax.set_xlim(0, 20)
-    ax.set_ylim(0, 4)
+    # vertical flow, fits a single IEEE column
     labels = [
-        "frame\n$\\rightarrow$ patches",
-        "ensemble of\ncontent-adaptive\nfilters $F_i$",
-        "residuals\n$r_i = y - F_i(y)$",
-        "residual stats\n$+$ pooling",
-        "NR quality\nindex",
+        "frame $\\rightarrow$ patches",
+        "ensemble of content-\nadaptive filters $F_i$",
+        "residuals  $r_i = y - F_i(y)$",
+        "residual statistics\n$+$ pooling",
+        "NR quality index",
     ]
-    w, h, gap = 3.2, 2.4, 0.6
-    y0 = 0.8
-    xs = [i * (w + gap) for i in range(len(labels))]
-    for x, label in zip(xs, labels):
-        b = FancyBboxPatch((x, y0), w, h, boxstyle="round,pad=0.08,rounding_size=0.25",
-                           fc="#eef3fb", ec="#2c5178", lw=1.5, mutation_aspect=1)
+    n = len(labels)
+    w, h, gap = 8.0, 2.0, 1.1
+    fig, ax = plt.subplots(figsize=(2.9, 5.2))
+    ax.axis("off")
+    ax.set_xlim(0, 10)
+    total = n * h + (n - 1) * gap
+    ax.set_ylim(-0.3, total + 0.3)
+    x0 = 1.0
+    for i, label in enumerate(labels):
+        y = total - (i + 1) * h - i * gap
+        b = FancyBboxPatch((x0, y), w, h,
+                           boxstyle="round,pad=0.1,rounding_size=0.4",
+                           fc="#eef3fb", ec="#2c5178", lw=1.6)
         ax.add_patch(b)
-        ax.text(x + w / 2, y0 + h / 2, label, ha="center", va="center",
-                fontsize=10.5, color="#1f2d3d", linespacing=1.4)
-    for x in xs[:-1]:
-        ax.add_patch(FancyArrowPatch((x + w + 0.06, y0 + h / 2),
-                                     (x + w + gap - 0.06, y0 + h / 2),
-                                     arrowstyle="-|>", mutation_scale=16,
-                                     color="#2c5178", lw=1.8))
+        ax.text(x0 + w / 2, y + h / 2, label, ha="center", va="center",
+                fontsize=11, color="#1f2d3d", linespacing=1.35)
+        if i < n - 1:
+            ax.add_patch(FancyArrowPatch((x0 + w / 2, y - 0.06),
+                                         (x0 + w / 2, y - gap + 0.06),
+                                         arrowstyle="-|>", mutation_scale=16,
+                                         color="#2c5178", lw=1.8))
     fig.savefig(os.path.join(ASSETS, "fig_pipeline.png"), bbox_inches="tight",
-                pad_inches=0.08)
+                pad_inches=0.06)
     plt.close(fig)
     print("fig_pipeline done")
 
@@ -130,7 +134,7 @@ def fig_staircasing():
     tv = TVFilter(weight=0.12).restore(ramp)
     tgv = TGVFilter(weight=0.12, ratio=2.0).restore(ramp)
     row = 48
-    fig, ax = plt.subplots(figsize=(6.6, 3.1))
+    fig, ax = plt.subplots(figsize=(3.6, 2.8))
     ax.plot(ramp[row], color="0.6", lw=1.2, label="input (noisy ramp)")
     ax.plot(tv[row], color="#c0392b", lw=2.0, label="TV (L1) — staircases")
     ax.plot(tgv[row], color="#2c7fb8", lw=2.0, label="TGV — stays linear")
@@ -171,24 +175,23 @@ def fig_adaptive():
     r_ad = img - AdaptiveTVFilter(weight=0.14).restore(img)
     vmax = max(abs(r_fx).max(), abs(r_ad).max())
 
-    fig, axs = plt.subplots(1, 4, figsize=(9.4, 2.7), constrained_layout=True)
+    # 2x2 grid, fits a single IEEE column
+    fig, axs = plt.subplots(2, 2, figsize=(4.8, 4.8), constrained_layout=True)
     panels = [
-        ("(a)", img, "input:  flat | texture | seam", "gray", None),
+        ("(a)", img, "input: flat | texture | seam", "gray", None),
         ("(b)", field, "smoothing field (adaptive)", "viridis", None),
-        ("(c)", np.abs(r_fx), "|residual|  fixed TV", "inferno", vmax),
-        ("(d)", np.abs(r_ad), "|residual|  adaptive TV", "inferno", vmax),
+        ("(c)", np.abs(r_fx), "|residual| fixed TV", "inferno", vmax),
+        ("(d)", np.abs(r_ad), "|residual| adaptive TV", "inferno", vmax),
     ]
-    for ax, (tag, im, title, cmap, vm) in zip(axs, panels):
-        h = ax.imshow(im, cmap=cmap, vmax=vm)
-        ax.set_title(title, fontsize=9.5, pad=4)
+    for ax, (tag, im, title, cmap, vm) in zip(axs.flat, panels):
+        ax.imshow(im, cmap=cmap, vmax=vm)
+        ax.set_title(title, fontsize=9.5, pad=3)
         ax.set_xticks([]); ax.set_yticks([])
         for s in ax.spines.values():
             s.set_edgecolor("#bbbbbb")
-        ax.text(0.03, 0.97, tag, transform=ax.transAxes, fontsize=9,
+        ax.text(0.04, 0.96, tag, transform=ax.transAxes, fontsize=9.5,
                 va="top", ha="left", color="white",
-                bbox=dict(boxstyle="round,pad=0.15", fc="#00000066", ec="none"))
-        cb = fig.colorbar(h, ax=ax, fraction=0.046, pad=0.03)
-        cb.ax.tick_params(labelsize=7)
+                bbox=dict(boxstyle="round,pad=0.15", fc="#00000077", ec="none"))
     fig.savefig(os.path.join(ASSETS, "fig_adaptive.png"), bbox_inches="tight")
     plt.close(fig)
     print("fig_adaptive done")
@@ -202,7 +205,7 @@ def fig_adaptive():
 def fig_pooling():
     labels = ["mean", "p90", "p95", "p99", "max"]
     vals = [11.2, 3.2, 27.5, 51.3, 62.1]  # % response, from demo_frame.py
-    fig, ax = plt.subplots(figsize=(5.8, 3.1))
+    fig, ax = plt.subplots(figsize=(3.6, 2.9))
     colors = ["#7f8c8d", "#c0392b", "#e0902b", "#27ae60", "#2c5178"]
     ax.bar(labels, vals, color=colors, width=0.62)
     ax.axhline(0, color="0.7", lw=0.8)
