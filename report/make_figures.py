@@ -29,7 +29,17 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.join(HERE, "assets")
 os.makedirs(ASSETS, exist_ok=True)
 
-plt.rcParams.update({"font.size": 11, "figure.dpi": 200})
+plt.rcParams.update({
+    "font.family": "STIXGeneral",       # matches Times body in the PDF
+    "mathtext.fontset": "stix",         # professional, LaTeX-like equations
+    "font.size": 11,
+    "axes.linewidth": 0.8,
+    "axes.edgecolor": "#444444",
+    "xtick.color": "#444444",
+    "ytick.color": "#444444",
+    "figure.dpi": 200,
+    "savefig.dpi": 300,
+})
 
 
 # --------------------------------------------------------------------------
@@ -54,11 +64,12 @@ EQUATIONS = {
 
 def render_equations():
     for name, tex in EQUATIONS.items():
-        fig = plt.figure(figsize=(6, 0.8))
-        fig.text(0.5, 0.5, tex, ha="center", va="center", fontsize=17)
+        fig = plt.figure(figsize=(6, 0.9))
+        fig.text(0.5, 0.5, tex, ha="center", va="center", fontsize=19,
+                 color="#111111")
         fig.savefig(
             os.path.join(ASSETS, f"eq_{name}.png"),
-            bbox_inches="tight", pad_inches=0.06, transparent=True,
+            bbox_inches="tight", pad_inches=0.08, transparent=True, dpi=320,
         )
         plt.close(fig)
     print("equations rendered:", len(EQUATIONS))
@@ -70,29 +81,33 @@ def render_equations():
 
 
 def fig_pipeline():
-    fig, ax = plt.subplots(figsize=(7.2, 2.5))
+    fig, ax = plt.subplots(figsize=(8.0, 2.0))
     ax.axis("off")
-    ax.set_xlim(0, 10)
-    ax.set_ylim(0, 3)
-    boxes = [
-        (0.2, "frame\n->\npatches"),
-        (2.1, "ensemble of\ncontent-adaptive\nfilters $F_i$"),
-        (4.3, "residuals\n$r_i = y - F_i(y)$"),
-        (6.3, "residual\ncharacteristics\n+ pooling"),
-        (8.4, "NR quality\nindex"),
+    ax.set_xlim(0, 20)
+    ax.set_ylim(0, 4)
+    labels = [
+        "frame\n$\\rightarrow$ patches",
+        "ensemble of\ncontent-adaptive\nfilters $F_i$",
+        "residuals\n$r_i = y - F_i(y)$",
+        "residual stats\n$+$ pooling",
+        "NR quality\nindex",
     ]
-    w = 1.6
-    for x, label in boxes:
-        b = FancyBboxPatch((x, 1.0), w, 1.1, boxstyle="round,pad=0.05",
-                           fc="#eef3fb", ec="#3b6ea5", lw=1.4)
+    w, h, gap = 3.2, 2.4, 0.6
+    y0 = 0.8
+    xs = [i * (w + gap) for i in range(len(labels))]
+    for x, label in zip(xs, labels):
+        b = FancyBboxPatch((x, y0), w, h, boxstyle="round,pad=0.08,rounding_size=0.25",
+                           fc="#eef3fb", ec="#2c5178", lw=1.5, mutation_aspect=1)
         ax.add_patch(b)
-        ax.text(x + w / 2, 1.55, label, ha="center", va="center", fontsize=9)
-    for x, _ in boxes[:-1]:
-        ax.add_patch(FancyArrowPatch((x + w + 0.02, 1.55), (x + 1.9, 1.55),
-                                     arrowstyle="-|>", mutation_scale=12,
-                                     color="#333", lw=1.2))
+        ax.text(x + w / 2, y0 + h / 2, label, ha="center", va="center",
+                fontsize=10.5, color="#1f2d3d", linespacing=1.4)
+    for x in xs[:-1]:
+        ax.add_patch(FancyArrowPatch((x + w + 0.06, y0 + h / 2),
+                                     (x + w + gap - 0.06, y0 + h / 2),
+                                     arrowstyle="-|>", mutation_scale=16,
+                                     color="#2c5178", lw=1.8))
     fig.savefig(os.path.join(ASSETS, "fig_pipeline.png"), bbox_inches="tight",
-                pad_inches=0.1, dpi=200)
+                pad_inches=0.08)
     plt.close(fig)
     print("fig_pipeline done")
 
@@ -115,15 +130,16 @@ def fig_staircasing():
     tv = TVFilter(weight=0.12).restore(ramp)
     tgv = TGVFilter(weight=0.12, ratio=2.0).restore(ramp)
     row = 48
-    fig, ax = plt.subplots(figsize=(6.4, 3.0))
-    ax.plot(ramp[row], color="0.6", lw=1, label="input (noisy ramp)")
-    ax.plot(tv[row], color="#c0392b", lw=1.8, label="TV (L1) - staircases")
-    ax.plot(tgv[row], color="#2c7fb8", lw=1.8, label="TGV - stays linear")
+    fig, ax = plt.subplots(figsize=(6.6, 3.1))
+    ax.plot(ramp[row], color="0.6", lw=1.2, label="input (noisy ramp)")
+    ax.plot(tv[row], color="#c0392b", lw=2.0, label="TV (L1) — staircases")
+    ax.plot(tgv[row], color="#2c7fb8", lw=2.0, label="TGV — stays linear")
     ax.set_xlabel("column"); ax.set_ylabel("intensity")
-    ax.legend(frameon=False, fontsize=9); ax.set_title(
-        "Fig. 2  L1 vs. higher-order smoothness on a smooth ramp", fontsize=10)
-    fig.savefig(os.path.join(ASSETS, "fig_staircasing.png"), bbox_inches="tight",
-                dpi=200)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.grid(True, alpha=0.25, lw=0.6)
+    ax.legend(frameon=False, fontsize=10, loc="upper left")
+    fig.tight_layout()
+    fig.savefig(os.path.join(ASSETS, "fig_staircasing.png"), bbox_inches="tight")
     plt.close(fig)
     print("fig_staircasing done")
 
@@ -155,21 +171,25 @@ def fig_adaptive():
     r_ad = img - AdaptiveTVFilter(weight=0.14).restore(img)
     vmax = max(abs(r_fx).max(), abs(r_ad).max())
 
-    fig, axs = plt.subplots(1, 4, figsize=(9.2, 2.6))
+    fig, axs = plt.subplots(1, 4, figsize=(9.4, 2.7), constrained_layout=True)
     panels = [
-        (img, "input: flat | texture | seam", "gray", None),
-        (field, "smoothing field (adaptive)", "viridis", None),
-        (np.abs(r_fx), "|residual| fixed TV", "magma", vmax),
-        (np.abs(r_ad), "|residual| adaptive TV", "magma", vmax),
+        ("(a)", img, "input:  flat | texture | seam", "gray", None),
+        ("(b)", field, "smoothing field (adaptive)", "viridis", None),
+        ("(c)", np.abs(r_fx), "|residual|  fixed TV", "inferno", vmax),
+        ("(d)", np.abs(r_ad), "|residual|  adaptive TV", "inferno", vmax),
     ]
-    for ax, (im, title, cmap, vm) in zip(axs, panels):
+    for ax, (tag, im, title, cmap, vm) in zip(axs, panels):
         h = ax.imshow(im, cmap=cmap, vmax=vm)
-        ax.set_title(title, fontsize=9); ax.axis("off")
-        fig.colorbar(h, ax=ax, fraction=0.046, pad=0.04)
-    fig.suptitle("Fig. 3  Content-adaptive filtering: texture preserved, seam attacked",
-                 fontsize=10, y=1.02)
-    fig.savefig(os.path.join(ASSETS, "fig_adaptive.png"), bbox_inches="tight",
-                dpi=200)
+        ax.set_title(title, fontsize=9.5, pad=4)
+        ax.set_xticks([]); ax.set_yticks([])
+        for s in ax.spines.values():
+            s.set_edgecolor("#bbbbbb")
+        ax.text(0.03, 0.97, tag, transform=ax.transAxes, fontsize=9,
+                va="top", ha="left", color="white",
+                bbox=dict(boxstyle="round,pad=0.15", fc="#00000066", ec="none"))
+        cb = fig.colorbar(h, ax=ax, fraction=0.046, pad=0.03)
+        cb.ax.tick_params(labelsize=7)
+    fig.savefig(os.path.join(ASSETS, "fig_adaptive.png"), bbox_inches="tight")
     plt.close(fig)
     print("fig_adaptive done")
 
@@ -182,17 +202,18 @@ def fig_adaptive():
 def fig_pooling():
     labels = ["mean", "p90", "p95", "p99", "max"]
     vals = [11.2, 3.2, 27.5, 51.3, 62.1]  # % response, from demo_frame.py
-    fig, ax = plt.subplots(figsize=(5.6, 3.0))
-    colors = ["#7f8c8d", "#c0392b", "#f39c12", "#27ae60", "#2c7fb8"]
-    ax.bar(labels, vals, color=colors)
+    fig, ax = plt.subplots(figsize=(5.8, 3.1))
+    colors = ["#7f8c8d", "#c0392b", "#e0902b", "#27ae60", "#2c5178"]
+    ax.bar(labels, vals, color=colors, width=0.62)
     ax.axhline(0, color="0.7", lw=0.8)
-    ax.set_ylabel("relative response to localized damage (%)")
-    ax.set_title("Fig. 4  Pooling vs. a small (~8%) localized defect", fontsize=10)
+    ax.set_ylabel("relative response to localized damage (%)", fontsize=10)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.grid(True, axis="y", alpha=0.25, lw=0.6)
     for i, v in enumerate(vals):
-        ax.text(i, v + 1.5, f"+{v:.0f}%", ha="center", fontsize=9)
+        ax.text(i, v + 1.6, f"+{v:.0f}%", ha="center", fontsize=9.5)
     ax.set_ylim(0, 72)
-    fig.savefig(os.path.join(ASSETS, "fig_pooling.png"), bbox_inches="tight",
-                dpi=200)
+    fig.tight_layout()
+    fig.savefig(os.path.join(ASSETS, "fig_pooling.png"), bbox_inches="tight")
     plt.close(fig)
     print("fig_pooling done")
 

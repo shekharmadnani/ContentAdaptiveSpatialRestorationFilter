@@ -29,28 +29,35 @@ MARGIN = 0.9 * inch
 USABLE = letter[0] - 2 * MARGIN
 
 ss = getSampleStyleSheet()
-title_style = ParagraphStyle("t", parent=ss["Title"], fontSize=17, leading=21,
-                             spaceAfter=4)
-author_style = ParagraphStyle("a", parent=ss["Normal"], alignment=TA_CENTER,
-                              fontSize=11, leading=14, spaceAfter=1)
-sub_style = ParagraphStyle("s", parent=ss["Normal"], alignment=TA_CENTER,
-                           fontSize=9.5, textColor=colors.HexColor("#555555"),
-                           spaceAfter=10)
-h1 = ParagraphStyle("h1", parent=ss["Heading1"], fontSize=12.5, leading=15,
-                    spaceBefore=12, spaceAfter=5,
-                    textColor=colors.HexColor("#1f3d5c"))
-h2 = ParagraphStyle("h2", parent=ss["Heading2"], fontSize=11, leading=13,
-                    spaceBefore=8, spaceAfter=3,
+SERIF = "Times-Roman"
+SERIF_B = "Times-Bold"
+SERIF_I = "Times-Italic"
+DARK = colors.HexColor("#1f3d5c")
+title_style = ParagraphStyle("t", parent=ss["Title"], fontName=SERIF_B,
+                             fontSize=18, leading=22, spaceAfter=4,
+                             textColor=colors.HexColor("#16233a"))
+author_style = ParagraphStyle("a", parent=ss["Normal"], fontName=SERIF,
+                              alignment=TA_CENTER, fontSize=11.5, leading=15,
+                              spaceAfter=1)
+sub_style = ParagraphStyle("s", parent=ss["Normal"], fontName=SERIF,
+                           alignment=TA_CENTER, fontSize=9.5, leading=13,
+                           textColor=colors.HexColor("#555555"), spaceAfter=12)
+h1 = ParagraphStyle("h1", parent=ss["Heading1"], fontName=SERIF_B, fontSize=13,
+                    leading=16, spaceBefore=13, spaceAfter=5, textColor=DARK)
+h2 = ParagraphStyle("h2", parent=ss["Heading2"], fontName=SERIF_B, fontSize=11,
+                    leading=13, spaceBefore=8, spaceAfter=3,
                     textColor=colors.HexColor("#2c5178"))
-body = ParagraphStyle("b", parent=ss["Normal"], fontSize=10, leading=14,
-                      alignment=TA_JUSTIFY, spaceAfter=6)
-abstract_style = ParagraphStyle("ab", parent=body, leftIndent=18, rightIndent=18,
-                                fontSize=9.5, leading=13, textColor=colors.black)
-caption = ParagraphStyle("c", parent=ss["Normal"], fontSize=8.5, leading=11,
-                         alignment=TA_CENTER, textColor=colors.HexColor("#444444"),
+body = ParagraphStyle("b", parent=ss["Normal"], fontName=SERIF, fontSize=10.3,
+                      leading=14.3, alignment=TA_JUSTIFY, spaceAfter=6)
+abstract_style = ParagraphStyle("ab", parent=body, leftIndent=20, rightIndent=20,
+                                fontSize=9.8, leading=13.4, textColor=colors.black)
+caption = ParagraphStyle("c", parent=ss["Normal"], fontName=SERIF_I, fontSize=8.7,
+                         leading=11.2, alignment=TA_CENTER,
+                         textColor=colors.HexColor("#444444"),
                          spaceBefore=3, spaceAfter=10)
-ref_style = ParagraphStyle("r", parent=ss["Normal"], fontSize=8.5, leading=11.5,
-                           leftIndent=16, firstLineIndent=-16, spaceAfter=3)
+ref_style = ParagraphStyle("r", parent=ss["Normal"], fontName=SERIF, fontSize=8.7,
+                           leading=11.6, leftIndent=16, firstLineIndent=-16,
+                           spaceAfter=3)
 
 story = []
 
